@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-violet: var(--violet);
+  --color-done: var(--done);
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --ink: #0d0e12;
+  --surface: #15171e;
+  --paper: #ece8df;
+  --muted: #a0a2ad;
+  --line: rgb(236 232 223 / 0.13);
+  --blue: #6c95ff;
+  --violet: #a78bfa;
+  --done: #7fd1a8;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --ink: #f6f7f9;
+  --surface: #ffffff;
+  --paper: #14161d;
+  --muted: #565a68;
+  --line: rgb(20 22 29 / 0.15);
+  --blue: #2451c7;
+  --violet: #6d3fd1;
+  --done: #156b45;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--paper); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; transition: background-color 0.3s, color 0.3s; overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+::selection { background: color-mix(in srgb, var(--violet) 40%, transparent); }
+[id] { scroll-margin-top: 6rem; }
+
+@layer components {
+  .wrap { width: min(100% - 2.5rem, 76rem); margin-inline: auto; }
+  .display { font-family: var(--font-display); font-weight: 380; letter-spacing: -0.02em; line-height: 1.04; text-wrap: balance; }
+  .h1 { font-size: clamp(2.35rem, 4.8vw, 4rem); }
+  .h2 { font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+  .h3 { font-size: 1.45rem; line-height: 1.2; }
+  .lead { color: var(--muted); font-size: 1.1rem; max-width: 38rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0.6rem 1.15rem; border: 1px solid var(--line); border-radius: 4px; font-weight: 550; font-size: 0.95rem; transition: transform 0.15s, border-color 0.2s, background-color 0.2s; cursor: pointer; }
+  .btn:hover { border-color: var(--paper); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--paper) 85%, var(--blue)); }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; }
+  .field { min-height: 2.75rem; width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0 0.75rem; color: var(--paper); }
+  .link { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color 0.2s; }
+  .link:hover { text-decoration-color: var(--blue); }
+  .bar { height: 3px; background: var(--line); overflow: hidden; }
+  .bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--violet)); transform-origin: left; transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .note { border-left: 2px solid var(--violet); padding-left: 1rem; }
+}
+
+.page-enter { animation: enter 0.45s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+
+.rise > * { animation: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.rise > :nth-child(2) { animation-delay: 0.08s; }
+.rise > :nth-child(3) { animation-delay: 0.16s; }
+.rise > :nth-child(4) { animation-delay: 0.24s; }
+
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 30%; }
+  @keyframes reveal { from { opacity: 0.55; transform: translateY(20px); } }
+}
+
+.signal { stroke-dasharray: 5 95; animation: flow 3.6s linear infinite; }
+@keyframes flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
+[cmdk-overlay] { position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / 0.6); animation: fade 0.18s ease; }
+[cmdk-dialog] { position: fixed; z-index: 61; top: 10vh; left: 50%; translate: -50% 0; width: min(100% - 1.5rem, 40rem); animation: enter 0.2s ease; }
+[cmdk-group-heading] { padding: 0.75rem 1rem 0.35rem; font-size: 0.8rem; color: var(--muted); }
+[cmdk-item] { padding: 0.6rem 1rem; cursor: pointer; border-left: 2px solid transparent; }
+[cmdk-item][data-selected="true"] { background: color-mix(in srgb, var(--blue) 14%, transparent); border-left-color: var(--blue); }
+@keyframes fade { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .signal { display: none; }
+}
